@@ -11,16 +11,74 @@ df_velo<- read_delim("C:/Users/rhuep/OneDrive/Bureau/M1 ECAP/cours_r_partie_1/24
 View(df_velo)
 ```
 
+```{r}
+library(readr)
+library(dplyr)
+```
+
 question 2 
 ```{r}
 df_b_788 <- df_velo |> 
-  filter("Numéro de boucle" == 788)
+  filter(`Numéro de boucle`== 788)
 df_b_999 <- df_velo|> 
-  filter("Numéro de boucle" == 999)
+  filter(`Numéro de boucle` == 999)
 
 df_d_1012 <- df_velo |> 
-  filter("Jour" == "2025-12-10")
+  filter(`Jour` == "2025-12-10")
 df_d_1011 <- df_velo|> 
-  filter("Jour" == "2025-11-10")
+  filter(`Jour` == "2025-11-10")
+```
+
+question 3 
+```{r}
+filtre_anomalie <- function(df) {
+  df_f <- df |> 
+    filter(!(df$`Probabilité de présence d'anomalies` %in% c("Forte", "Faible")))
+  return(df_f)
+}
+
+```
+
+```{r}
+df_b_1_filtre <- filtre_anomalie(df_b_788)
+df_b_2_filtre <- filtre_anomalie(df_b_999)
+df_d_1_filtre <- filtre_anomalie(df_d_1012)
+df_d_2_filtre <- filtre_anomalie(df_d_1011)
+df_filtre_velo <- filtre_anomalie(df_velo)
+```
+
+```{r}
+nrow(df_b_788) - nrow(df_b_1_filtre)
+nrow(df_b_999) - nrow(df_b_2_filtre)
+nrow(df_d_1012) - nrow(df_d_1_filtre)
+nrow(df_d_1011) - nrow(df_d_2_filtre)
+nrow(df_velo) - nrow(df_filtre_velo)
+```
+
+question4
+```{r}
+compter_nombre_trajets <- function(df) {
+  sum(df$Total, na.rm = TRUE)
+}
+
+```
+
+```{r}
+compter_nombre_trajets(df_b_788)
+compter_nombre_trajets(df_b_999)
+compter_nombre_trajets(df_d_1012)
+compter_nombre_trajets(df_d_1011)
+
+```
+La fonction compter_nombre_trajets() calcule la somme de la colonne total.
+Appliquée aux quatre sous‑ensembles, elle retourne :
+– 602 359 trajets pour la boucle 788
+– 0 trajet pour la boucle 999
+– 53 140 trajets pour la date du 10/12
+– 37 196 trajets pour la date du 10/11
+
+question5
+```{r}
+
 ```
 
