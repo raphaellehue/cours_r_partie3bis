@@ -79,6 +79,20 @@ Appliquée aux quatre sous‑ensembles, elle retourne :
 
 question5
 ```{r}
-
+compter_nombre_boucles <- function(df) {
+  length(unique(df$`Boucle de comptage`))
+}
 ```
+
+```{r}
+compter_nombre_boucles(df_b_788)
+compter_nombre_boucles(df_b_999)
+
+compter_nombre_boucles(df_d_1012)
+compter_nombre_boucles(df_d_1011)
+```
+La fonction compter_nombre_boucles() calcule le nombre de boucles distinctes présentes dans un data.frame.
+Appliquée aux sous‑ensembles filtrés par boucle, elle retourne 1 pour la boucle 788 et 0 pour la boucle 999 (aucune donnée disponible).
+Appliquée aux sous‑ensembles filtrés par date, elle retourne 56 boucles actives pour les deux journées considérées. 
+
 
