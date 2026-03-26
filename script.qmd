@@ -1,0 +1,14 @@
+---
+title: "code"
+format: html
+editor: visual
+---
+
+```{r}
+library(readr)
+data<- read_delim("C:/Users/rhuep/OneDrive/Bureau/M1 ECAP/cours_r_partie_1/244400404_comptages-velo-nantes-metropole.csv", 
+    delim = ";", escape_double = FALSE, trim_ws = TRUE)
+View(X244400404_comptages_velo_nantes_metropole)
+```
+
+https://github.com/raphaellehue/cours_r_partie3bis.git
